@@ -178,7 +178,6 @@ public class LivePlayActivity extends BaseActivity {
     
     //kenson
     private ImageView imgLiveIcon;
-    private TextView liveIconNullText;
     private SimpleDateFormat timeFormat = new SimpleDateFormat("yyyy-MM-dd");
     private View backcontroller;
     private CountDownTimer countDownTimer3;
@@ -234,9 +233,6 @@ public class LivePlayActivity extends BaseActivity {
         
         //EPG频道名称
         imgLiveIcon = findViewById(R.id.img_live_icon);
-        liveIconNullText = findViewById(R.id.live_icon_null_text);
-        imgLiveIcon.setVisibility(View.INVISIBLE);
-        liveIconNullText.setVisibility(View.INVISIBLE);
 
         sBar = findViewById(R.id.pb_progressbar);
         tv_currentpos = findViewById(R.id.tv_currentpos);
@@ -424,15 +420,7 @@ public class LivePlayActivity extends BaseActivity {
     }
 
     private void updateChannelIcon(String channelName, String logoUrl) {
-        if (StringUtils.isEmpty(logoUrl)) {
-            liveIconNullText.setVisibility(View.VISIBLE);
-            imgLiveIcon.setVisibility(View.INVISIBLE);
-            liveIconNullText.setText(String.valueOf(channel_Name.getChannelNum()));
-        } else {
-            ImgUtil.loadChannelIcon(logoUrl, imgLiveIcon);
-            imgLiveIcon.setVisibility(View.VISIBLE);
-            liveIconNullText.setVisibility(View.INVISIBLE);
-        }
+        ImgUtil.loadChannelIcon(logoUrl, imgLiveIcon);
     }
 
     @SuppressLint("NotifyDataSetChanged")
