@@ -42,8 +42,15 @@ public class ImgUtil {
     }
 
     public static void loadChannelIcon(String logoUrl, ImageView imgLiveIcon) {
+        if (logoUrl != null) logoUrl = logoUrl.trim();
+        if (TextUtils.isEmpty(logoUrl)) {
+            imgLiveIcon.setImageResource(R.drawable.icon_empty);
+            return;
+        }
         Glide.with(imgLiveIcon)
             .load(getUrl(logoUrl))
+            .placeholder(R.drawable.app_banner)
+            .error(R.drawable.icon_error)
             .into(imgLiveIcon);
     }
 
