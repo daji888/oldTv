@@ -504,6 +504,8 @@ public class LivePlayActivity extends BaseActivity {
         mHandler.postDelayed(mPlaySelectedChannel, 2000);
     }
 
+    private boolean fromPress = false;
+
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
         if (event.getAction() == KeyEvent.ACTION_DOWN) {
@@ -513,10 +515,32 @@ public class LivePlayActivity extends BaseActivity {
             } else if (!isListOrSettingLayoutVisible()) {
                 switch (keyCode) {
                     case KeyEvent.KEYCODE_DPAD_UP:
-                        if (Hawk.get(HawkConfig.LIVE_CHANNEL_REVERSE, false))
-                            playNext();
-                        else
-                            playPrevious();
+                        if (isBack) {
+                            if (fromPress) {
+                                fromPress = false;
+                                try {
+                                    mVideoView.setSpeed(1.0f);
+                                    Toast.makeText(mContext, "1 倍速播放", Toast.LENGTH_SHORT).show();
+                                } catch (Exception e) {
+                                    e.printStackTrace();
+                                }
+                                return true;
+                            } else {
+                                fromPress = true;
+                                try {
+                                    mVideoView.setSpeed(3.0f);
+                                    Toast.makeText(mContext, "3 倍速播放", Toast.LENGTH_SHORT).show();
+                                } catch (Exception e) {
+                                    e.printStackTrace();
+                                }
+                                return true;
+                            }
+                        } else {
+                            if (Hawk.get(HawkConfig.LIVE_CHANNEL_REVERSE, false))
+                                playNext();
+                            else
+                                playPrevious();
+                        }
                         break;
                     case KeyEvent.KEYCODE_DPAD_DOWN:
                         if (isBack) {
