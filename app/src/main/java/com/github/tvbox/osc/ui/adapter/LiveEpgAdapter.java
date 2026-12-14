@@ -51,7 +51,7 @@ public class LiveEpgAdapter extends BaseQuickAdapter<Epginfo, BaseViewHolder> {
         String nowStr = timeFormat.format(now);
         GradientDrawable roundedBg = new GradientDrawable();
         roundedBg.setCornerRadius(AutoSizeUtils.dp2px(holder.itemView.getContext(), 5));
-        if (value.index == selectedEpgIndex && (value.currentEpgDate.equals(shiyiDate) || value.currentEpgDate.equals(nowStr))) {
+        if (!(now.compareTo(value.startdateTime) < 0) && value.index == selectedEpgIndex && (value.currentEpgDate.equals(shiyiDate) || value.currentEpgDate.equals(nowStr))) {
             textview.setTextColor(ContextCompat.getColor(mContext, R.color.color_FF5F00));
             timeview.setTextColor(ContextCompat.getColor(mContext, R.color.color_FF5F00));
         } else {
@@ -64,7 +64,7 @@ public class LiveEpgAdapter extends BaseQuickAdapter<Epginfo, BaseViewHolder> {
             shiyi.setBackground(roundedBg);
             shiyi.setTextColor(Color.RED);
             shiyi.setText("直播中");
-        } else if (now.compareTo(value.startdateTime) > 0 && now.compareTo(value.enddateTime) > 0) {
+        } else if (now.compareTo(value.enddateTime) > 0) {
             shiyi.setVisibility(View.VISIBLE);
             roundedBg.setColor(source_include_back ? 0xff28713E : Color.GRAY);
             shiyi.setBackground(roundedBg);
@@ -90,11 +90,9 @@ public class LiveEpgAdapter extends BaseQuickAdapter<Epginfo, BaseViewHolder> {
                 wqddg_AudioWaveView.setVisibility(View.GONE);
             }
         } else {
-            if (value.index == this.selectedEpgIndex && value.currentEpgDate.equals(shiyiDate)) {
-                if (now.compareTo(value.startdateTime) >= 0 && now.compareTo(value.enddateTime) <= 0) {
-                    wqddg_AudioWaveView.setVisibility(View.VISIBLE);
-                } else if (now.compareTo(value.startdateTime) > 0 && now.compareTo(value.enddateTime) > 0) {
-                    wqddg_AudioWaveView.setVisibility(View.VISIBLE);
+            if (!(now.compareTo(value.startdateTime) < 0) && value.index == this.selectedEpgIndex && value.currentEpgDate.equals(shiyiDate)) {
+                wqddg_AudioWaveView.setVisibility(View.VISIBLE);
+                if (now.compareTo(value.startdateTime) > 0 && now.compareTo(value.enddateTime) > 0) {
                     textview.setFreezesText(true);
                     timeview.setFreezesText(true);
                     roundedBg.setColor(Color.rgb(12, 255, 0));
