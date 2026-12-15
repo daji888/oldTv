@@ -1015,7 +1015,7 @@ public class VodController extends BaseController {
     }
 
     private boolean isPaused = false;
-    private boolean fromPress = false;
+    private boolean fromPress;
     private float speed_old = 1.0f;
 
     @Override
@@ -1058,7 +1058,6 @@ public class VodController extends BaseController {
                         } catch (JSONException f) {
                             f.printStackTrace();
                         }
-                        return true;
                     } else {
                         fromPress = true;
                         try {
@@ -1072,7 +1071,6 @@ public class VodController extends BaseController {
                         } catch (JSONException f) {
                             f.printStackTrace();
                         }
-                        return true;
                     }    
                 }
             } else if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN || keyCode== KeyEvent.KEYCODE_MENU) {
