@@ -1041,19 +1041,10 @@ public class LivePlayActivity extends BaseActivity {
                     source = source.replace("${b}", shiyiStartdate);
                     source = source.replace("${e}", shiyiEnddate);
                     source = source.replace("${utc}", String.valueOf(startTimestamp));
+                    source = source.replace("${utcend}", String.valueOf(endTimestamp));
                     source = source.replace("${timestamp}", String.valueOf(startTimestamp));
                     source = source.replace("${duration}", String.valueOf(endTimestamp - startTimestamp));
-                    if (source.startsWith("http")) {
-                        shiyiUrl = source;
-                    } else if (source.startsWith("&") || source.startsWith("?")) {
-                        shiyiUrl = shiyiUrl + source; 
-                    } else {
-                        if (shiyiUrl.contains("?")) {
-                            shiyiUrl = shiyiUrl + "&" + source;
-                        } else {
-                            shiyiUrl = shiyiUrl + "?" + source;
-                        }
-                    }
+                    shiyiUrl = shiyiUrl + source;
                     if (shiyiUrl.endsWith("&") || shiyiUrl.endsWith("?")) shiyiUrl = shiyiUrl.substring(0, shiyiUrl.length() - 1);
                     LOG.i("echo-shiyiurl:" + shiyiUrl);
                 } else {
@@ -1160,17 +1151,7 @@ public class LivePlayActivity extends BaseActivity {
                     source = source.replace("${utcend}", String.valueOf(endTimestamp));
                     source = source.replace("${timestamp}", String.valueOf(startTimestamp));
                     source = source.replace("${duration}", String.valueOf(endTimestamp - startTimestamp));
-                    if (source.startsWith("http")) {
-                        shiyiUrl = source;
-                    } else if (source.startsWith("&") || source.startsWith("?")) {
-                        shiyiUrl = shiyiUrl + source;
-                    } else {
-                        if (shiyiUrl.contains("?")) {
-                            shiyiUrl = shiyiUrl + "&" + source;
-                        } else {
-                            shiyiUrl = shiyiUrl + "?" + source;
-                        }
-                    }
+                    shiyiUrl = shiyiUrl + source;
                     if (shiyiUrl.endsWith("&") || shiyiUrl.endsWith("?")) shiyiUrl = shiyiUrl.substring(0, shiyiUrl.length() - 1);
                     LOG.i("echo-shiyiurl:" + shiyiUrl);
                 } else {
