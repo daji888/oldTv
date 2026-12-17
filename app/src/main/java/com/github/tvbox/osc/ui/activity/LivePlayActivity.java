@@ -351,9 +351,9 @@ public class LivePlayActivity extends BaseActivity {
                                 if (jSONArray != null)
                                     for (int b = 0; b < jSONArray.length(); b++) {
                                         JSONObject jSONObject = jSONArray.getJSONObject(b);
-                                        String title = jSONObject.optString("title").replace("--免费使用", "").trim();
+                                        String title = jSONObject.optString("title").replace(" --免费使用", "");
                                         Epginfo epgbcinfo = new Epginfo(date, title, date, jSONObject.optString("start"), jSONObject.optString("end"), b);
-                                        if (epgbcinfo.startdateTime.compareTo(epgbcinfo.enddateTime) > 0)
+                                        if (b == jSONArray.length() - 1 && epgbcinfo.startdateTime.compareTo(epgbcinfo.enddateTime) > 0)
                                             epgbcinfo = new Epginfo(date, title, date, jSONObject.optString("start"), "23:59", b);
                                         arrayList.add(epgbcinfo);
                                     }
