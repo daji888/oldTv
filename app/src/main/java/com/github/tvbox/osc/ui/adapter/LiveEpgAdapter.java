@@ -80,7 +80,7 @@ public class LiveEpgAdapter extends BaseQuickAdapter<Epginfo, BaseViewHolder> {
             shiyi.setVisibility(View.GONE);
         }
         textview.setText(value.title);
-        timeview.setText(value.start + "-" + value.end);
+        timeview.setText(value.start + " - " + value.end);
         if (!ShiyiSelection) {
             if (now.compareTo(value.startdateTime) >= 0 && now.compareTo(value.enddateTime) <= 0) {
                 wqddg_AudioWaveView.setVisibility(View.VISIBLE);
