@@ -348,15 +348,21 @@ public class LivePlayActivity extends BaseActivity {
                         try {
                             if (body.contains("epg_data")) {
                                 final JSONArray jSONArray = new JSONObject(body).optJSONArray("epg_data");
-                                if (jSONArray != null)
+                                if (jSONArray != null) {
                                     for (int b = 0; b < jSONArray.length(); b++) {
                                         JSONObject jSONObject = jSONArray.getJSONObject(b);
                                         String title = jSONObject.optString("title").replace(" --免费使用", "");
-                                        Epginfo epgbcinfo = new Epginfo(date, title, date, jSONObject.optString("start"), jSONObject.optString("end"), b);
+                                        String start = jSONObject.optString("start");
+                                        if (b == 0 && !start.equals("00:00")) {
+                                            Epginfo emptyEpg = new Epginfo(date, "无节目信息", date, "00:00", start, -1);
+                                            arrayList.add(emptyEpg);
+                                        }
+                                        Epginfo epgbcinfo = new Epginfo(date, title, date, start, jSONObject.optString("end"), b);
                                         if (b == jSONArray.length() - 1 && epgbcinfo.startdateTime.compareTo(epgbcinfo.enddateTime) > 0)
-                                            epgbcinfo = new Epginfo(date, title, date, jSONObject.optString("start"), "23:59", b);
+                                            epgbcinfo = new Epginfo(date, title, date, start, "23:59", b);
                                         arrayList.add(epgbcinfo);
                                     }
+                                }
                             }
                         } catch (JSONException jSONException) {
                             jSONException.printStackTrace();
