@@ -97,7 +97,9 @@
 			android:fadeScrollbars="false"
 			android:listSelector="@drawable/item_bg_selector_left"
 			android:padding="@dimen/vs_10"
-			android:scrollbars="none" />
+			android:scrollbars="none"
+			app:tv_selectedItemIsCentered="true"
+			app:tv_verticalSpacingWithMargins="@dimen/vs_10" />
 
 		<LinearLayout
 			android:id="@+id/divLoadEpgleft"
@@ -158,12 +160,15 @@
 			android:id="@+id/mChannelGridView"
 			android:layout_width="@dimen/vs_280"
 			android:layout_height="match_parent"
+			android:layout_gravity="center_vertical"
 			android:divider="@null"
 			android:fadeScrollbars="false"
 			android:focusable="true"
 			android:listSelector="@drawable/item_bg_selector_right"
 			android:padding="@dimen/vs_5"
-			android:scrollbars="none" />
+			android:scrollbars="none" 
+			app:tv_selectedItemIsCentered="true"
+			app:tv_verticalSpacingWithMargins="@dimen/vs_10" />
 
 		<LinearLayout
 			android:layout_width="@dimen/vs_1"
@@ -248,9 +253,9 @@
 				android:gravity="center|center_vertical"
 				android:listSelector="@drawable/item_bg_selector_right"
 				android:padding="@dimen/vs_15"
-				app:tv_selectedItemIsCentered="true"
 				android:visibility="visible"
 				android:scrollbars="vertical"
+				app:tv_selectedItemIsCentered="true"
 				app:tv_verticalSpacingWithMargins="@dimen/vs_10" />
 
 			<TextView
