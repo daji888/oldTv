@@ -347,22 +347,18 @@ public class LivePlayActivity extends BaseActivity {
                             if (body.contains("epg_data")) {
                                 final JSONArray jSONArray = new JSONObject(body).optJSONArray("epg_data");
                                 if (jSONArray != null) {
+                                    if (!jSONArray.getJSONObject(0).optString("start").equals("00:00")) {
+                                        Epginfo emptyEpg = new Epginfo(date, "无节目信息", date, "00:00", jSONArray.getJSONObject(0).optString("start"), 0);
+                                        arrayList.add(emptyEpg);
+                                    }
                                     for (int b = 0; b < jSONArray.length(); b++) {
                                         JSONObject jSONObject = jSONArray.getJSONObject(b);
                                         String title = jSONObject.optString("title").replace(" --免费使用", "");
                                         String start = jSONObject.optString("start");
                                         String end = jSONObject.optString("end");
-                                        int a = b;
-                                        if (!jSONArray.getJSONObject(0).optString("start").equals("00:00")) {
-                                            if (b == 0) {
-                                                Epginfo emptyEpg = new Epginfo(date, "无节目信息", date, "00:00", start, 0);
-                                                arrayList.add(emptyEpg);
-                                            }
-                                            a = b + 1;
-                                        }
-                                        Epginfo epgbcinfo = new Epginfo(date, title, date, start, end, a);
+                                        Epginfo epgbcinfo = new Epginfo(date, title, date, start, end, arrayList.size());
                                         if (epgbcinfo.startdateTime.compareTo(epgbcinfo.enddateTime) > 0)
-                                            epgbcinfo = new Epginfo(date, title, date, start, "23:59", a);
+                                            epgbcinfo = new Epginfo(date, title, date, start, "23:59", arrayList.size());
                                         arrayList.add(epgbcinfo);
                                     }
                                 }
