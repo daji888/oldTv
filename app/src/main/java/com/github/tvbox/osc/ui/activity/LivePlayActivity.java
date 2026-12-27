@@ -165,7 +165,6 @@ public class LivePlayActivity extends BaseActivity {
     private TextView tv_next_program_name;
     private TextView tv_srcinfo;
     private TextView tv_videosize;
-    private TextView txtNoEpg;
     private String epgStringAddress = "";
     private TvRecyclerView mEpgDateGridView;
     private TvRecyclerView mRightEpgList;
@@ -221,7 +220,6 @@ public class LivePlayActivity extends BaseActivity {
         tv_next_program_name = findViewById(R.id.tv_next_program_name); //底部EPG下个节目信息
         tv_srcinfo = findViewById(R.id.tv_source); //线路信息
         ll_epg = findViewById(R.id.ll_epg);
-        txtNoEpg = findViewById(R.id.txtNoEpg);
         ll_right_top_huikan = findViewById(R.id.ll_right_top_huikan);
         divLoadEpg = findViewById(R.id.divLoadEpg);
         divLoadEpgleft = findViewById(R.id.divLoadEpgleft);
