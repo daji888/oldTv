@@ -1520,7 +1520,15 @@ public class LivePlayActivity extends BaseActivity {
 
     private void clickLiveChannel(int position) {
         liveChannelItemAdapter.setSelectedChannelIndex(position);
-        playChannel(liveChannelGroupAdapter.getSelectedGroupIndex(), position, false);
+        if (position == currentLiveChannelIndex) {
+            if (divEpg.getVisibility() == View.VISIBLE) {
+                divLoadEpgLeft(null);
+            } else {
+                divLoadEpgRight(null);
+            }
+        } else {
+            playChannel(liveChannelGroupAdapter.getSelectedGroupIndex(), position, false);
+        }
         if (tvLeftChannelListLayout.getVisibility() == View.VISIBLE) {
             mHandler.removeCallbacks(mHideChannelListRun);
             mHandler.postDelayed(mHideChannelListRun, 5000);
