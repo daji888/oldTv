@@ -347,8 +347,9 @@ public class LivePlayActivity extends BaseActivity {
                             if (body.contains("epg_data")) {
                                 final JSONArray jSONArray = new JSONObject(body).optJSONArray("epg_data");
                                 if (jSONArray != null) {
-                                    if (!jSONArray.getJSONObject(0).optString("start").equals("00:00")) {
-                                        Epginfo emptyEpg = new Epginfo(date, "无节目信息", date, "00:00", jSONArray.getJSONObject(0).optString("start"), 0);
+                                    String start0 = jSONArray.getJSONObject(0).optString("start");
+                                    if (!start0.equals("00:00")) {
+                                        Epginfo emptyEpg = new Epginfo(date, "无节目信息", date, "00:00", start0, 0);
                                         arrayList.add(emptyEpg);
                                     }
                                     for (int b = 0; b < jSONArray.length(); b++) {
