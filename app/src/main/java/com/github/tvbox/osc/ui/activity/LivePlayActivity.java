@@ -249,7 +249,7 @@ public class LivePlayActivity extends BaseActivity {
     }
     
     //获取EPG并存储 // 百川epg  DIYP epg   51zmt epg ------- 自建EPG格式,输出格式请参考 51zmt
-    private List<Epginfo> epgdata = new ArrayList<>();
+    private ArrayList<Epginfo> epgdata = new ArrayList<>();
 
     private void showEpg(Date date, ArrayList<Epginfo> arrayList) {
         if (arrayList != null && arrayList.size() > 0) {
@@ -643,6 +643,9 @@ public class LivePlayActivity extends BaseActivity {
             }
             refreshChannelList(currentChannelGroupIndex);
             mHandler.postDelayed(mFocusCurrentChannelAndShowChannelList, 50);
+            if (!isBack && divEpg.getVisibility() == View.VISIBLE) {
+                showEpg(new Date(), epgdata);
+            }
         } else {
             mHandler.removeCallbacks(mHideChannelListRun);
             mHandler.post(mHideChannelListRun);
@@ -820,7 +823,6 @@ public class LivePlayActivity extends BaseActivity {
 
         channel_Name = currentLiveChannelItem;
         currentLiveLookBackIndex = -1;
-        epgListAdapter.setSelectedEpgIndex(-1);
         isSHIYI = false;
         isBack = false;
         if (hasCatchup || currentChannelHasCatchup() || currentLiveChannelItem.getUrl().contains("/PLTV/") || currentLiveChannelItem.getUrl().contains("/TVOD/")) {
@@ -849,10 +851,10 @@ public class LivePlayActivity extends BaseActivity {
         if (!isCurrentLiveChannelValid()) return;
         mVideoView.release();
         currentLiveLookBackIndex = -1;
-        epgListAdapter.setSelectedEpgIndex(-1);
         isSHIYI = false;
         isBack = false;
-        getEpg(new Date(), true);
+        showBottomEpg();
+        showEpg(new Date(), epgdata);
         backcontroller.setVisibility(View.GONE);
         ll_right_top_huikan.setVisibility(View.GONE);
         mVideoView.setUrl(currentLiveChannelItem.getUrl(), liveChannelHeader());
