@@ -516,6 +516,15 @@ public class LivePlayActivity extends BaseActivity {
     public boolean dispatchKeyEvent(KeyEvent event) {
         if (event.getAction() == KeyEvent.ACTION_DOWN) {
             int keyCode = event.getKeyCode();
+            if (mLiveChannelView.hasFocus()) {
+                if (keyCode == KeyEvent.KEYCODE_DPAD_LEFT && divEpg.getVisibility() == View.VISIBLE) {
+                    divLoadEpgLeft(null);
+                    return true;
+                } else if (keyCode == KeyEvent.KEYCODE_DPAD_RIGHT && divEpg.getVisibility() != View.VISIBLE) {
+                    divLoadEpgRight(null);
+                    return true;
+                }
+            }
             if (keyCode == KeyEvent.KEYCODE_MENU) {
                 showSettingGroup();
             } else if (!isListOrSettingLayoutVisible()) {
