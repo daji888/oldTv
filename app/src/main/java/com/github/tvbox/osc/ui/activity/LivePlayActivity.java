@@ -379,21 +379,21 @@ public class LivePlayActivity extends BaseActivity {
             if (hsEpg.containsKey(savedEpgKey)) {
                 ArrayList<Epginfo> arrayList = hsEpg.get(savedEpgKey);
                 if (arrayList != null && arrayList.size() > 0) {
-                    int size = arrayList.size() - 1;
-                    while (size >= 0) {
-                        if (new Date().compareTo((arrayList.get(size)).startdateTime) >= 0) {
-                            tip_epg1.setText((arrayList.get(size)).start + " - " + (arrayList.get(size)).end);
-                            tv_current_program_name.setText((arrayList.get(size)).title);
-                            if (size != arrayList.size() - 1) {
-                                tip_epg2.setText((arrayList.get(size + 1)).start + " - " + (arrayList.get(size + 1)).end);
-                                tv_next_program_name.setText((arrayList.get(size + 1)).title);
+                    Date now = new Date();
+                    for (int i = arrayList.size() - 1; i >= 0; i--) {
+                        Epginfo epgInfo = arrayList.get(i);
+                        if (now.compareTo(epgInfo.startdateTime) >= 0 && now.compareTo(epgInfo.enddateTime) <= 0) {
+                            tip_epg1.setText(epgInfo.start + " - " + epgInfo.end);
+                            tv_current_program_name.setText(epgInfo.title);
+                            if (i < arrayList.size() - 1) {
+                                Epginfo epgInfo2 = arrayList.get(i + 1);
+                                tip_epg2.setText(epgInfo2.start + " - " + epgInfo2.end);
+                                tv_next_program_name.setText(epgInfo2.title);
                             } else {
-                                tip_epg2.setText((arrayList.get(size)).end + " - " + "23:59");
+                                tip_epg2.setText(epgInfo.end + " - " + "23:59");
                                 tv_next_program_name.setText("无节目信息");
                             }
                             break;
-                        } else {
-                            size--;
                         }
                     }
                 }
