@@ -256,27 +256,20 @@ public class LivePlayActivity extends BaseActivity {
             epgdata = arrayList;
             epgListAdapter.CanBack(currentLiveChannelItem.getinclude_back());
             epgListAdapter.setNewData(epgdata);
-            int i = -1;
-            int size = epgdata.size() - 1;
-            while (size >= 0) {
-                if (new Date().compareTo((epgdata.get(size)).startdateTime) >= 0) {
-                    break;
-                }
-                size--;
-            }
-            i = size;
-            if (i >= 0 && new Date().compareTo(epgdata.get(i).enddateTime) <= 0) {
-                if (divEpg.getVisibility() == View.VISIBLE) {
+            Date now = new Date();
+            for (int i = epgdata.size() - 1; i >= 0; i--) {
+                Epginfo epgInfo = epgdata.get(i);
+                if (now.compareTo(epgInfo.startdateTime) >= 0 && now.compareTo(epgInfo.enddateTime) <= 0) {
                     mRightEpgList.setSelection(i);
+                    epgListAdapter.setSelectedEpgIndex(i);
+                    int finalI = i;
+                    mRightEpgList.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            mRightEpgList.smoothScrollToPosition(finalI);
+                        }
+                    });
                 }
-                epgListAdapter.setSelectedEpgIndex(i);
-                int finalI = i;
-                mRightEpgList.post(new Runnable() {
-                    @Override
-                    public void run() {
-                        mRightEpgList.smoothScrollToPosition(finalI);
-                    }
-                });
             }
         } else {
             Epginfo epgbcinfo = new Epginfo(date, "无节目信息", date, "00:00", "23:59", 0);
