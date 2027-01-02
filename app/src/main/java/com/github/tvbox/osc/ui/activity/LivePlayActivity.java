@@ -262,13 +262,6 @@ public class LivePlayActivity extends BaseActivity {
                 if (now.compareTo(epgInfo.startdateTime) >= 0 && now.compareTo(epgInfo.enddateTime) <= 0) {
                     mRightEpgList.setSelection(i);
                     epgListAdapter.setSelectedEpgIndex(i);
-                    int finalI = i;
-                    mRightEpgList.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            mRightEpgList.smoothScrollToPosition(finalI);
-                        }
-                    });
                 }
             }
         } else {
@@ -636,12 +629,6 @@ public class LivePlayActivity extends BaseActivity {
         if (tvLeftChannelListLayout.getVisibility() == View.INVISIBLE) {
             if (currentLiveLookBackIndex > -1) {
                 mRightEpgList.setSelectedPosition(currentLiveLookBackIndex);
-                mRightEpgList.post(new Runnable() {
-                    @Override
-                    public void run() {
-                        mRightEpgList.smoothScrollToPosition(currentLiveLookBackIndex);
-                    }
-                });
             }
             refreshChannelList(currentChannelGroupIndex);
             mHandler.postDelayed(mFocusCurrentChannelAndShowChannelList, 50);
@@ -1073,12 +1060,6 @@ public class LivePlayActivity extends BaseActivity {
                 epgListAdapter.setShiyiSelection(position, true, timeFormat.format(date));
                 epgListAdapter.notifyDataSetChanged();
                 mRightEpgList.setSelectedPosition(position);
-                mRightEpgList.post(new Runnable() {
-                    @Override
-                    public void run() {
-                        mRightEpgList.smoothScrollToPosition(position);
-                    }
-                });
                 showProgressBars(true);
                 ll_right_top_huikan.setVisibility(View.VISIBLE);
                 isBack = true;
@@ -1181,12 +1162,6 @@ public class LivePlayActivity extends BaseActivity {
                 epgListAdapter.setShiyiSelection(position, true, timeFormat.format(date));
                 epgListAdapter.notifyDataSetChanged();
                 mRightEpgList.setSelectedPosition(position);
-                mRightEpgList.post(new Runnable() {
-                    @Override
-                    public void run() {
-                        mRightEpgList.smoothScrollToPosition(position);
-                    }
-                });
                 showProgressBars(true);
                 ll_right_top_huikan.setVisibility(View.VISIBLE);
                 isBack = true;
