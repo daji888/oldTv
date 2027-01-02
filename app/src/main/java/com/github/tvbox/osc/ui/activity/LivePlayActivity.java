@@ -249,21 +249,15 @@ public class LivePlayActivity extends BaseActivity {
     }
     
     //获取EPG并存储 // 百川epg  DIYP epg   51zmt epg ------- 自建EPG格式,输出格式请参考 51zmt
-    private ArrayList<Epginfo> epgdata = new ArrayList<>();
+    private List<Epginfo> epgdata = new ArrayList<>();
 
     private void showEpg(Date date, ArrayList<Epginfo> arrayList) {
         if (arrayList != null && arrayList.size() > 0) {
             epgdata = arrayList;
             epgListAdapter.CanBack(currentLiveChannelItem.getinclude_back());
             epgListAdapter.setNewData(epgdata);
-            Date now = new Date();
-            for (int i = epgdata.size() - 1; i >= 0; i--) {
-                Epginfo epgInfo = epgdata.get(i);
-                if (now.compareTo(epgInfo.startdateTime) >= 0 && now.compareTo(epgInfo.enddateTime) <= 0) {
-                    mRightEpgList.setSelection(i);
-                    epgListAdapter.setSelectedEpgIndex(i);
-                }
-            }
+            mRightEpgList.setSelection(nowPosition());
+            epgListAdapter.setSelectedEpgIndex(nowPosition());
         } else {
             Epginfo epgbcinfo = new Epginfo(date, "未获得节目信息", date, "00:00", "23:59", 0);
             arrayList.add(epgbcinfo);
@@ -411,6 +405,17 @@ public class LivePlayActivity extends BaseActivity {
                 tv_srcinfo.setText("线路 : " + (channel_Name.getSourceIndex() + 1) + " / " + channel_Name.getSourceNum());
             }
         }
+    }
+    
+    private int nowPosition() {
+        Date now = new Date();
+        for (int i = epgdata.size() - 1; i >= 0; i--) {
+            Epginfo epgInfo = epgdata.get(i);
+            if (now.compareTo(epgInfo.startdateTime) >= 0 && now.compareTo(epgInfo.enddateTime) <= 0) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     private void updateChannelIcon(String channelName, String logoUrl) {
@@ -631,8 +636,10 @@ public class LivePlayActivity extends BaseActivity {
             }
             refreshChannelList(currentChannelGroupIndex);
             mHandler.postDelayed(mFocusCurrentChannelAndShowChannelList, 50);
-            if (!isBack && divEpg.getVisibility() == View.VISIBLE) {
-                showEpg(new Date(), epgdata);
+            if (!isBack && divEpg.getVisibility() == View.VISIBLE && epgListAdapter.getSelectedIndex() != nowPosition()) {
+                mRightEpgList.setSelection(nowPosition());
+                epgListAdapter.setSelectedEpgIndex(nowPosition());
+                epgListAdapter.notifyDataSetChanged();
             }
         } else {
             mHandler.removeCallbacks(mHideChannelListRun);
@@ -842,7 +849,6 @@ public class LivePlayActivity extends BaseActivity {
         isSHIYI = false;
         isBack = false;
         showBottomEpg();
-        showEpg(new Date(), epgdata);
         backcontroller.setVisibility(View.GONE);
         ll_right_top_huikan.setVisibility(View.GONE);
         mVideoView.setUrl(currentLiveChannelItem.getUrl(), liveChannelHeader());
