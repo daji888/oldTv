@@ -265,7 +265,7 @@ public class LivePlayActivity extends BaseActivity {
                 }
             }
         } else {
-            Epginfo epgbcinfo = new Epginfo(date, "无节目信息", date, "00:00", "23:59", 0);
+            Epginfo epgbcinfo = new Epginfo(date, "未获得节目信息", date, "00:00", "23:59", 0);
             arrayList.add(epgbcinfo);
             epgdata = arrayList;
             epgListAdapter.setNewData(epgdata);
@@ -335,7 +335,7 @@ public class LivePlayActivity extends BaseActivity {
                                 if (jSONArray != null) {
                                     String start0 = jSONArray.getJSONObject(0).optString("start");
                                     if (!start0.equals("00:00")) {
-                                        Epginfo emptyEpg = new Epginfo(date, "无节目信息", date, "00:00", start0, 0);
+                                        Epginfo emptyEpg = new Epginfo(date, "昨晚节目继续", date, "00:00", start0, 0);
                                         arrayList.add(emptyEpg);
                                     }
                                     for (int b = 0; b < jSONArray.length(); b++) {
@@ -384,7 +384,7 @@ public class LivePlayActivity extends BaseActivity {
                                 tv_next_program_name.setText(epgInfo2.title);
                             } else {
                                 tip_epg2.setText(epgInfo.end + " - " + "23:59");
-                                tv_next_program_name.setText("无节目信息");
+                                tv_next_program_name.setText("明天节目继续");
                             }
                             break;
                         }
@@ -440,7 +440,6 @@ public class LivePlayActivity extends BaseActivity {
         divLoadEpgleft.setVisibility(View.GONE);
         divLoadEpg.setVisibility(View.VISIBLE);
         mChannelGroupView.setSelectedPosition(liveChannelGroupAdapter.getSelectedGroupIndex());
-        mLiveChannelView.requestFocus();
     }
 
     @Override
